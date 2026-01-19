@@ -2,6 +2,7 @@ import React from "react";
 import { IconEdit, IconTrashAlt, IconCheck } from "@humansignal/icons";
 import { Button, Tooltip, Typography } from "@humansignal/ui";
 import throttle from "lodash/throttle";
+import { Markdown } from "../Markdown/Markdown";
 
 // used for correct auto-height calculation
 const BORDER_WIDTH = 1;
@@ -175,6 +176,7 @@ export class HtxTextBox extends React.Component {
       isEditable,
       isDeleteable,
       text,
+      markdown,
 
       // don't pass non-DOM props to Paragraph
       ignoreShortcuts: _,
@@ -186,17 +188,23 @@ export class HtxTextBox extends React.Component {
     return (
       <>
         <div className={this.inputClassName} id={props.id} name={props.name}>
-          <Typography ref={this.textRef} size="small">
-            {text.split("\n").map((line, index, array) => {
-              const isLastLine = index === array.length - 1;
-              return (
-                <React.Fragment key={index}>
-                  {line}
-                  {!isLastLine && <br />}
-                </React.Fragment>
-              );
-            })}
-          </Typography>
+          {markdown ? (
+            <div ref={this.textRef}>
+              <Markdown text={text} allowHtml={false} />
+            </div>
+          ) : (
+            <Typography ref={this.textRef} size="small">
+              {text.split("\n").map((line, index, array) => {
+                const isLastLine = index === array.length - 1;
+                return (
+                  <React.Fragment key={index}>
+                    {line}
+                    {!isLastLine && <br />}
+                  </React.Fragment>
+                );
+              })}
+            </Typography>
+          )}
         </div>
         <div className="flex gap-tight pr-tight">
           {isEditable && onChange && (
