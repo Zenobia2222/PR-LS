@@ -76,8 +76,8 @@ const { TextArea } = Input;
  * @param {boolean=} [showSubmitButton]    - Whether to show or hide the submit button. By default it shows when there are more than one rows of text, such as in textarea mode.
  * @param {boolean} [perRegion]            - Use this tag to label regions instead of whole objects
  * @param {boolean} [perItem]              - Use this tag to label items inside objects instead of whole objects
- * @param {boolean=} [markdown=false]      - Enable Markdown editor mode with syntax highlighting and preview 
-*/
+ * @param {boolean=} [markdown=false]      - Enable Markdown editor mode with syntax highlighting and preview
+ */
 const TagAttrs = types.model({
   toname: types.maybeNull(types.string),
   allowsubmit: types.optional(types.boolean, true),
