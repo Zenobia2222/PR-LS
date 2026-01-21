@@ -76,8 +76,8 @@ const { TextArea } = Input;
  * @param {boolean=} [showSubmitButton]    - Determine whether to show or hide the **Add** button. By default it's hidden if `rows="1"`, and it's visible if there are more than 1 row
  * @param {boolean} [perRegion]            - Use this tag to label regions instead of whole objects
  * @param {boolean} [perItem]              - Use this tag to label items inside objects instead of whole objects
- * @param {boolean=} [markdown=false]      - Enable Markdown editor mode with syntax highlighting and preview 
-*/
+ * @param {boolean=} [markdown=false]      - Enable Markdown editor mode with syntax highlighting and preview
+ */
 const TagAttrs = types.model({
   toname: types.maybeNull(types.string),
   allowsubmit: types.optional(types.boolean, true),
